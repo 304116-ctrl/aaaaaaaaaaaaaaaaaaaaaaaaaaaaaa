@@ -1,0 +1,317 @@
+---- Minecraft Crash Report ----
+// My bad.
+
+Time: 2026-12-04 17:22:46
+Description: Exception ticking world
+
+java.lang.RuntimeException: Mixin transformation of dev.fantasyraces.mixin.RaceEffects failed
+	at net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.getPostMixinClassByteArray(KnotClassDelegate.java:441)
+	at net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.tryLoadClass(KnotClassDelegate.java:337)
+	at net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.loadClass(KnotClassDelegate.java:232)
+	at net.fabricmc.loader.impl.launch.knot.KnotClassLoader.loadClass(KnotClassLoader.java:119)
+	at java.base/java.lang.ClassLoader.loadClass(Unknown Source)
+	at knot//net.conczin.mca.entity.ai.Traits.handler$cbm000$fantasy_races$fantasyRaces$refreshAddedRaceTrait(Traits.java:522)
+	at knot//net.conczin.mca.entity.ai.Traits.addTrait(Traits.java:124)
+	at knot//dev.fantasyraces.integration.RaceRegistry.applyRace(RaceRegistry.java:172)
+	at knot//dev.fantasyraces.integration.RaceRegistry.assignNaturalRace(RaceRegistry.java:124)
+	at knot//net.conczin.mca.entity.VillagerEntityMCA.handler$cbl000$fantasy_races$fantasyRaces$assignRace(VillagerEntityMCA.java:1861)
+	at knot//net.conczin.mca.entity.VillagerEntityMCA.finalizeSpawn(VillagerEntityMCA.java:354)
+	at knot//net.conczin.mca.util.WorldUtils.spawnEntity(WorldUtils.java:75)
+	at knot//net.conczin.mca.entity.VillagerFactory.spawn(VillagerFactory.java:101)
+	at knot//net.conczin.mca.server.SpawnQueue.tick(SpawnQueue.java:60)
+	at knot//net.conczin.mca.server.world.data.VillageManager.tick(VillageManager.java:153)
+	at knot//net.conczin.mca.fabric.MCAFabric.lambda$onInitialize$5(MCAFabric.java:136)
+	at knot//net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.lambda$static$7(ServerTickEvents.java:79)
+	at knot//net.minecraft.server.level.ServerLevel.handler$bfl000$fabric-lifecycle-events-v1$endLevelTick(ServerLevel.java:4501)
+	at knot//net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:470)
+	at knot//net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1137)
+	at knot//net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1001)
+	at knot//net.minecraft.client.server.IntegratedServer.tickServer(IntegratedServer.java:139)
+	at knot//net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1034)
+	at knot//net.minecraft.client.server.IntegratedServer.processPacketsAndTick(IntegratedServer.java:107)
+	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:773)
+	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:320)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: org.spongepowered.asm.mixin.transformer.throwables.IllegalClassLoadError: dev.fantasyraces.mixin.RaceEffects is in a defined mixin package dev.fantasyraces.mixin.* owned by fantasy_races.mixins.json and cannot be referenced directly
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.applyMixins(MixinProcessor.java:322)
+	at org.spongepowered.asm.mixin.transformer.MixinTransformer.transformClass(MixinTransformer.java:237)
+	at org.spongepowered.asm.mixin.transformer.MixinTransformer.transformClassBytes(MixinTransformer.java:202)
+	at net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.getPostMixinClassByteArray(KnotClassDelegate.java:436)
+	... 26 more
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Server thread
+Stacktrace:
+	at net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.getPostMixinClassByteArray(KnotClassDelegate.java:441)
+	at net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.tryLoadClass(KnotClassDelegate.java:337)
+	at net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.loadClass(KnotClassDelegate.java:232)
+	at net.fabricmc.loader.impl.launch.knot.KnotClassLoader.loadClass(KnotClassLoader.java:119)
+	at java.base/java.lang.ClassLoader.loadClass(Unknown Source)
+	at knot//net.conczin.mca.entity.ai.Traits.handler$cbm000$fantasy_races$fantasyRaces$refreshAddedRaceTrait(Traits.java:522)
+	at knot//net.conczin.mca.entity.ai.Traits.addTrait(Traits.java:124)
+	at knot//dev.fantasyraces.integration.RaceRegistry.applyRace(RaceRegistry.java:172)
+	at knot//dev.fantasyraces.integration.RaceRegistry.assignNaturalRace(RaceRegistry.java:124)
+	at knot//net.conczin.mca.entity.VillagerEntityMCA.handler$cbl000$fantasy_races$fantasyRaces$assignRace(VillagerEntityMCA.java:1861)
+	at knot//net.conczin.mca.entity.VillagerEntityMCA.finalizeSpawn(VillagerEntityMCA.java:354)
+	at knot//net.conczin.mca.util.WorldUtils.spawnEntity(WorldUtils.java:75)
+	at knot//net.conczin.mca.entity.VillagerFactory.spawn(VillagerFactory.java:101)
+	at knot//net.conczin.mca.server.SpawnQueue.tick(SpawnQueue.java:60)
+	at knot//net.conczin.mca.server.world.data.VillageManager.tick(VillageManager.java:153)
+	at knot//net.conczin.mca.fabric.MCAFabric.lambda$onInitialize$5(MCAFabric.java:136)
+	at knot//net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.lambda$static$7(ServerTickEvents.java:79)
+	at knot//net.minecraft.server.level.ServerLevel.handler$bfl000$fabric-lifecycle-events-v1$endLevelTick(ServerLevel.java:4501)
+
+-- Affected level --
+Details:
+	All players: 1 total; ServerPlayer{name=Kulkat11, id=76, pos=(13.130672018618604, 58.98466822254603, -0.6192507423445597), mode=SURVIVAL, permission=none}
+	Chunk stats: 2675
+	Level dimension: minecraft:overworld
+	Level time: 469 game time, 469 day time
+	Level spawn location: World: (800,63,32), Section: (at 0,15,0 in 50,3,2; chunk contains blocks 800,-64,32 to 815,319,47), Region: (1,0; contains chunks 32,0 to 63,31, blocks 512,-64,0 to 1023,319,511)
+	Level name: New World
+	Level game mode: Game mode: survival (ID 0). Hardcore: false. Commands: false
+	Known server brands: fabric
+	Removed feature flags: 
+	Level was modded: true
+	Level storage version: 0x04ABD - Anvil
+	Loaded entity count: 354
+	Server weather: Rain time: 53011 (now: false), thunder time: 103345 (now: false)
+Stacktrace:
+	at knot//net.minecraft.server.level.ServerLevel.fillReportDetails(ServerLevel.java:1872)
+	at knot//net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1140)
+	at knot//net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1001)
+	at knot//net.minecraft.client.server.IntegratedServer.tickServer(IntegratedServer.java:139)
+	at knot//net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1034)
+	at knot//net.minecraft.client.server.IntegratedServer.processPacketsAndTick(IntegratedServer.java:107)
+	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:773)
+	at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:320)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+-- System Details --
+Details:
+	Minecraft Version: 26.2
+	Minecraft Version ID: 26.2
+	Operating System: Windows 11 (amd64) version 10.0
+	Java Version: 25.0.5.1, Eclipse Adoptium
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Eclipse Adoptium
+	Memory: 196758464 bytes (187 MiB) / 2105540608 bytes (2008 MiB) up to 4294967296 bytes (4096 MiB)
+	Memory (heap): init: 256MiB, used: 1816MiB, committed: 2008MiB, max: 4096MiB
+	Memory (non-head): init: 007MiB, used: 363MiB, committed: 384MiB, max: 000MiB
+	CPUs: 28
+	Processor Vendor: GenuineIntel
+	Processor Name: Intel(R) Core(TM) i7-14700HX
+	Identifier: Intel64 Family 6 Model 183 Stepping 1
+	Microarchitecture: Raptor Lake
+	Frequency (GHz): 2.30
+	Number of physical packages: 1
+	Number of physical CPUs: 20
+	Number of logical CPUs: 28
+	Graphics card #0 name: NVIDIA GeForce RTX 5060 Laptop GPU
+	Graphics card #0 vendor: NVIDIA
+	Graphics card #0 VRAM (MiB): 8151.00
+	Graphics card #0 deviceId: VideoController1
+	Graphics card #0 versionInfo: 32.0.15.9649
+	Graphics card #1 name: Intel(R) UHD Graphics
+	Graphics card #1 vendor: Intel Corporation
+	Graphics card #1 VRAM (MiB): 2048.00
+	Graphics card #1 deviceId: VideoController2
+	Graphics card #1 versionInfo: 32.0.101.7076
+	Memory slot #0 capacity (MiB): 16384.00
+	Memory slot #0 clockSpeed (GHz): 5.60
+	Memory slot #0 type: DDR5
+	Virtual memory max (MiB): 37611.87
+	Virtual memory used (MiB): 18426.34
+	Swap memory total (MiB): 21504.00
+	Swap memory used (MiB): 483.43
+	Space in storage for jna.tmpdir (MiB): available: 133861.66, total: 485919.00
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): available: 133861.66, total: 485919.00
+	Space in storage for io.netty.native.workdir (MiB): available: 133861.66, total: 485919.00
+	Space in storage for java.io.tmpdir (MiB): available: 133861.66, total: 485919.00
+	Space in storage for workdir (MiB): available: 133861.66, total: 485919.00
+	Operating System Version: Microsoft Windows 11 (Home) build 26300
+	Process Elevated: false
+	Process Loads: Uptime: 76s, user: 486s (637.53%), kernel: 21s (28.10%), total: 508s (665.63%)
+	Process Virtual Size (MiB): 3466.95
+	Process Resident Size (MiB): 3254.00
+	JVM Flags: 6 total; -XX:HeapDumpPath=MojangTricksIntelDriversForPerformance_javaw.exe_minecraft.exe.heapdump -Xss1M -XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics -Xmx4096m -Xms256m
+	Debug Flags: 0 total; 
+	Fabric Mods: 
+		antixray: AntiXray 1.4.17
+			com_moandjiezana_toml_toml4j: toml4j 0.7.2
+			fabric-permissions-api-v0: fabric-permissions-api 0.7.0
+		balm: Balm 26.2.0.9
+			kuma_api: KumaAPI 26.2.0.1
+		biolith: Biolith 3.7.0-beta.1
+		cinderscapes: Cinderscapes 6.1.0-alpha.2
+			mixson: Mixson 2.1.0
+			terraform-biome-remapper-api-v1: Terraform Biome Remapper API (v1) 17.0.1
+			terraform-shapes-api-v1: Terraform Shapes API (v1) 17.0.1
+			terraform-surfaces-api-v1: Terraform Surfaces API (v1) 17.0.1
+			terraform-wood-api-v1: Terraform Wood API (v1) 17.0.1
+		cloth-config: Cloth Config v26.2 26.2.155
+			cloth-basic-math: cloth-basic-math 0.6.1
+		collective: Collective 8.58
+		constructionwand: Construction Wand (Fabric) 2.1.3
+			dev_smto_simpleconfig: simpleconfig 2.4.3
+		creativecore: CreativeCore 2.14.16
+			net_neoforged_bus: bus 7.2.0
+		cristellib: Cristel Lib 3.1.13
+			blue_endless_jankson: jankson 1.2.3
+		dynamiclights: Dynamic Lights 1.9.3+mod
+		elementa: Elementa 787
+		entity_model_features: Entity Model Features 3.3.12
+		entity_texture_features: Entity Texture Features 7.2.6
+		essential: Essential 1.5.1
+		essential-container: essential-container 1.0.0
+			essential-loader: essential-loader 1.3.2
+		fabric-api: Fabric API 0.161.0+26.2
+			fabric-advancement-api-v1: Fabric Advancement API (v1) 1.0.0+58719a3b9e
+			fabric-api-base: Fabric API Base 2.0.4+ece063239e
+			fabric-api-lookup-api-v1: Fabric API Lookup API (v1) 2.0.18+11e1c9a39e
+			fabric-biome-api-v1: Fabric Biome API (v1) 18.0.6+c7bd5b8e9e
+			fabric-block-api-v1: Fabric Block API (v1) 3.1.0+53515aab9e
+			fabric-block-getter-api-v2: Fabric BlockGetter API (v2) 2.0.7+ec56b6019e
+			fabric-command-api-v2: Fabric Command API (v2) 3.1.0+00cb03469e
+			fabric-content-registries-v0: Fabric Content Registries (v0) 11.3.2+37b1aa249e
+			fabric-convention-tags-v2: Fabric Convention Tags (v2) 4.7.1+1f023a9e9e
+			fabric-crash-report-info-v1: Fabric Crash Report Info (v1) 1.0.5+086d547a9e
+			fabric-creative-tab-api-v1: Fabric Creative Tab API (v1) 5.0.15+6468574f9e
+			fabric-data-attachment-api-v1: Fabric Data Attachment API (v1) 2.2.19+515ac5339e
+			fabric-data-generation-api-v1: Fabric Data Generation API (v1) 25.6.0+c0da0b829e
+			fabric-debug-api-v1: Fabric Debug API (v1) 1.0.2+c792624d9e
+			fabric-dimensions-v1: Fabric Dimensions API (v1) 5.1.12+515ac5339e
+			fabric-entity-events-v1: Fabric Entity Events (v1) 5.0.5+06488ac19e
+			fabric-events-interaction-v0: Fabric Events Interaction (v0) 5.2.8+515ac5339e
+			fabric-game-rule-api-v1: Fabric Game Rule API (v1) 4.0.8+46a6d00c9e
+			fabric-item-api-v1: Fabric Item API (v1) 14.5.0+c68f6cbe9e
+			fabric-key-mapping-api-v1: Fabric Key Mapping API (v1) 2.0.5+e2bdee789e
+			fabric-lifecycle-events-v1: Fabric Lifecycle Events (v1) 4.1.4+29b6eb019e
+			fabric-loot-api-v3: Fabric Loot API (v3) 3.0.17+06488ac19e
+			fabric-menu-api-v1: Fabric Menu API (v1) 2.0.17+086d547a9e
+			fabric-message-api-v1: Fabric Message API (v1) 7.0.8+bb2ed3f79e
+			fabric-model-loading-api-v1: Fabric Model Loading API (v1) 8.0.17+c80601bb9e
+			fabric-networking-api-v1: Fabric Networking API (v1) 6.3.4+2989c6a09e
+			fabric-object-builder-api-v1: Fabric Object Builder API (v1) 24.1.1+6fcd5f039e
+			fabric-particles-v1: Fabric Particles (v1) 5.0.19+d1756aa99e
+			fabric-permission-api-v1: Fabric Permission API (v1) 1.0.5+e442d8d09e
+			fabric-recipe-api-v1: Fabric Recipe API (v1) 9.0.22+11e1c9a39e
+			fabric-registry-sync-v0: Fabric Registry Sync (v0) 7.1.1+c7bd5b8e9e
+			fabric-renderer-api-v1: Fabric Renderer API (v1) 14.1.4+2b0d8a229e
+			fabric-renderer-indigo: Fabric Renderer - Indigo 9.1.4+2b0d8a229e
+			fabric-rendering-fluids-v1: Fabric Rendering Fluids (v1) 6.0.4+06488ac19e
+			fabric-rendering-v1: Fabric Rendering (v1) 25.3.3+515ac5339e
+			fabric-resource-conditions-api-v1: Fabric Resource Conditions API (v1) 6.1.0+10e9a28b9e
+			fabric-resource-loader-v0: Fabric Resource Loader (v0) 3.3.20+4fc5413f9e
+			fabric-resource-loader-v1: Fabric Resource Loader (v1) 2.0.13+9edec1269e
+			fabric-screen-api-v1: Fabric Screen API (v1) 5.2.1+5087f8249e
+			fabric-serialization-api-v1: Fabric Serialization API (v1) 2.0.4+11a26f319e
+			fabric-sound-api-v1: Fabric Sound API (v1) 2.0.5+11a26f319e
+			fabric-tag-api-v1: Fabric Tag API (v1) 2.1.4+515ac5339e
+			fabric-transfer-api-v1: Fabric Transfer API (v1) 8.0.13+11dbb7d79e
+			fabric-transitive-access-wideners-v1: Fabric Transitive Access Wideners (v1) 8.1.4+67c847259e
+		fabric-language-kotlin: Fabric Language Kotlin 1.13.8+kotlin.2.3.0
+		fabricloader: Fabric Loader 0.20.1
+			mixinextras: MixinExtras 0.5.5
+		fantasy_races: Fantasy Races for MCA 0.1.3
+		ferritecore: FerriteCore 9.0.0
+		forgeconfigapiport: Forge Config API Port 26.2.1
+			com_electronwill_night-config_core: core 3.8.4
+			com_electronwill_night-config_toml: toml 3.8.4
+		infinitetrading: Infinite Trading 6.0
+		iris: Iris 1.11.4+mc26.2
+			io_github_douira_glsl-transformer: glsl-transformer 3.0.0-pre3
+			org_anarres_jcpp: jcpp 1.4.14
+			org_antlr_antlr4-runtime: antlr4-runtime 4.13.1
+		itemphysiclite: ItemPhysicLite 1.6.12
+		jade: Jade 26.2.11+fabric
+		java: OpenJDK 64-Bit Server VM 25
+		jei: Just Enough Items 30.42.0.236
+		justhammers: Just Hammers 26.2.0.1
+		krypton: Krypton 0.3.1
+			com_velocitypowered_velocity-native: velocity-native 3.4.0-SNAPSHOT
+		lithium: Lithium 0.25.3+mc26.2
+		lithostitched: Lithostitched 1.8.0
+			apollib: Apollib 1.2.2
+				de_marhali_json5-java: json5-java 3.0.0
+		mca: Minecraft Comes Alive 8.1.11+26.2
+		mcd_d_nether: Dungeons Dimensions: Nether 1.3.3
+		mezz_config: MezzConfig 0.6.8
+		midnightlib: MidnightLib 1.10.0
+		minecraft: Minecraft 26.2
+		modmenu: Mod Menu 20.0.3
+		mr_dungeons_andtaverns: Dungeons and Taverns 5.3.2
+		mr_spawn_animationscompats: Spawn Animations Compats 18.0
+		mr_trek: Trek 1-B0.6.2
+		nemos_enchantments: Nemo's Enchantments 26.2-1.12
+		notenoughanimations: NotEnoughAnimations 1.12.5
+			trender: TRender 1.0.17
+		oreharvester: Ore Harvester 2.1
+		org_jetbrains_annotations: annotations 13.0
+		org_jetbrains_kotlin_kotlin-reflect: kotlin-reflect 2.3.0
+		org_jetbrains_kotlin_kotlin-stdlib: kotlin-stdlib 2.3.0
+		org_jetbrains_kotlin_kotlin-stdlib-jdk7: kotlin-stdlib-jdk7 2.3.0
+		org_jetbrains_kotlin_kotlin-stdlib-jdk8: kotlin-stdlib-jdk8 2.3.0
+		org_jetbrains_kotlinx_atomicfu-jvm: atomicfu-jvm 0.29.0
+		org_jetbrains_kotlinx_kotlinx-coroutines-core-jvm: kotlinx-coroutines-core-jvm 1.10.2
+		org_jetbrains_kotlinx_kotlinx-coroutines-jdk8: kotlinx-coroutines-jdk8 1.10.2
+		org_jetbrains_kotlinx_kotlinx-datetime-jvm: kotlinx-datetime-jvm 0.7.1
+		org_jetbrains_kotlinx_kotlinx-io-bytestring-jvm: kotlinx-io-bytestring-jvm 0.8.2
+		org_jetbrains_kotlinx_kotlinx-io-core-jvm: kotlinx-io-core-jvm 0.8.2
+		org_jetbrains_kotlinx_kotlinx-serialization-cbor-jvm: kotlinx-serialization-cbor-jvm 1.9.0
+		org_jetbrains_kotlinx_kotlinx-serialization-core-jvm: kotlinx-serialization-core-jvm 1.9.0
+		org_jetbrains_kotlinx_kotlinx-serialization-json-jvm: kotlinx-serialization-json-jvm 1.9.0
+		packetfixer: Packet Fixer 3.3.6
+		placeholder-api: Placeholder API 3.1.0-beta.1+26.2
+		punchy: Punchy 3.2b
+		puzzleslib: Puzzles Lib 26.2.5
+		roomfortwo: Room For Two 0.3.0
+		seeu: SeeU 0.9.5
+		shogi: Shogi 26.2.0.8
+			shogi_api: Shogi API 26.2.0.8
+		skinlayers3d: 3d-Skin-Layers 1.11.3
+		sodium: Sodium 0.9.2+mc26.2
+		sophisticatedbuilding: Sophisticated Building 5.1.2
+		sound_physics_remastered: Sound Physics Remastered 1.5.1+26.2
+		spawnanimations: Spawn Animations 1.11.6+mod
+		structures: Structures 4.4
+		structuresplus: Structures+ 3.0
+		suikefoxfriend: Fox Friend Remastered 5.1.9.2
+		t_and_t: Towns and Towers 1.13.11
+		terralith: Terralith 2.6.4
+		treeharvester: Tree Harvester 10.3
+		tslatentitystatus: TslatEntityStatus 1.10.2
+		universalcraft: UniversalCraft 536
+		universalenchants: Universal Enchants 26.2.1
+		vigilance: Vigilance 306
+		visuality: Visuality 0.7.15+26.3
+		waveycapes: WaveyCapes 1.11.3
+			transition: TRansition 1.0.27
+		waystones: Waystones 26.2.0.12
+		xaerominimap: Xaero's Minimap 26.6.0
+			xaerolib: XaeroLib 1.7.7
+		xaeroworldmap: Xaero's World Map 1.47.0
+		yet_another_config_lib_v3: YetAnotherConfigLib 3.9.7+26.2-fabric
+			com_twelvemonkeys_common_common-image: common-image 3.12.0
+			com_twelvemonkeys_common_common-io: common-io 3.12.0
+			com_twelvemonkeys_common_common-lang: common-lang 3.12.0
+			com_twelvemonkeys_imageio_imageio-core: imageio-core 3.12.0
+			com_twelvemonkeys_imageio_imageio-metadata: imageio-metadata 3.12.0
+			com_twelvemonkeys_imageio_imageio-webp: imageio-webp 3.12.0
+			org_quiltmc_parsers_gson: gson 0.2.1
+			org_quiltmc_parsers_json: json 0.2.1
+	Loaded Shaderpack: (off)
+	Server Running: true
+	Player Count: 1 / 8; [ServerPlayer['Kulkat11'/76, l='ServerLevel[New World]', x=13.13, y=58.98, z=-0.62]]
+	Active Data Packs: vanilla, antixray, balm (incompatible), cinderscapes, collective, constructionwand (incompatible), dynamiclights, fabric-convention-tags-v2, justhammers, lithostitched (incompatible), mca (incompatible), mcd_d_nether (incompatible), mr_dungeons_andtaverns, mr_spawn_animationscompats, mr_trek, nemos_enchantments (incompatible), roomfortwo, sophisticatedbuilding, spawnanimations, structures (incompatible), structuresplus (incompatible), t_and_t, terralith, tslatentitystatus (incompatible), universalenchants, waystones (incompatible), mcd_d_nether:custom_fortress, universalenchants:additional_damage_enchantments, universalenchants:additional_animal_enchantments, universalenchants:compatible_crossbow_enchantments, universalenchants:additional_ranged_enchantments, universalenchants:additional_weapon_enchantments, universalenchants:compatible_bow_enchantments, universalenchants:compatible_mace_enchantments, universalenchants:additional_shield_enchantments, t_and_t:resources/t_and_t_waystones_patch
+	Available Data Packs: antixray, balm (incompatible), cinderscapes, collective, constructionwand (incompatible), dynamiclights, fabric-convention-tags-v2, justhammers, lithostitched (incompatible), mca (incompatible), mcd_d_nether (incompatible), mcd_d_nether:custom_fortress, minecart_improvements, mr_dungeons_andtaverns, mr_spawn_animationscompats, mr_trek, nemos_enchantments (incompatible), redstone_experiments, roomfortwo, sophisticatedbuilding, spawnanimations, structures (incompatible), structuresplus (incompatible), t_and_t, t_and_t:resources/t_and_t_waystones_patch, terralith, trade_rebalance, tslatentitystatus (incompatible), universalenchants, universalenchants:additional_animal_enchantments, universalenchants:additional_damage_enchantments, universalenchants:additional_ranged_enchantments, universalenchants:additional_shield_enchantments, universalenchants:additional_weapon_enchantments, universalenchants:compatible_bow_enchantments, universalenchants:compatible_crossbow_enchantments, universalenchants:compatible_damage_enchantments, universalenchants:compatible_mace_enchantments, universalenchants:compatible_protection_enchantments, vanilla, waystones (incompatible)
+	Enabled Feature Flags: minecraft:vanilla
+	World Generation: Stable
+	World Seed: 3183369933991485748
+	Suppressed Exceptions: ~~NONE~~
+	Type: Integrated Server
+	Is Modded: Definitely; Client brand changed to 'fabric'; Server brand changed to 'fabric'
+	Launched Version: fabric-0.20.1-26.2
